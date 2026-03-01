@@ -20,16 +20,19 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          bundler-cache: true
+          bundler-cache: false
 
       - name: Install Flutter dependencies
         run: flutter pub get
 
       - name: Install Fastlane dependencies
+        env:
+          BUNDLE_GEMFILE: fastlane/Gemfile
         run: bundle install
 
       - name: Distribute Android build to Firebase
         env:
+          BUNDLE_GEMFILE: fastlane/Gemfile
           FIREBASE_ANDROID_APP_ID: ${{ secrets.FIREBASE_ANDROID_APP_ID }}
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           FIREBASE_TESTER_GROUPS: ${{ secrets.FIREBASE_TESTER_GROUPS }}
