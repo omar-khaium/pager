@@ -1,0 +1,1 @@
+app_identifier(ENV.fetch('ANDROID_APPLICATION_ID', 'bd.omark.lab.pager'))

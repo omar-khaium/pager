@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "338811638811",
+    "project_id": "pager-csm",
+    "storage_bucket": "pager-csm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:338811638811:android:2061cd136a624d08e2d4be",
+        "android_client_info": {
+          "package_name": "bd.omark.lab.pager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBCK08-25r503DkEGxcbj6JGoqPtYiCq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,20 @@
+default_platform(:android)
+
+platform :android do
+  desc 'Build and distribute Android release to Firebase App Distribution'
+  lane :distribute do
+    sh('flutter pub get')
+    sh('flutter build apk --release')
+
+    firebase_app_distribution(
+      app: ENV.fetch('FIREBASE_ANDROID_APP_ID'),
+      groups: ENV.fetch('FIREBASE_TESTER_GROUPS', 'internal'),
+      release_notes: ENV.fetch(
+        'RELEASE_NOTES',
+        "Automated build for #{ENV.fetch('GITHUB_SHA', `git rev-parse --short HEAD`.strip)}"
+      ),
+      apk_path: 'build/app/outputs/flutter-apk/app-release.apk',
+      firebase_cli_token: ENV.fetch('FIREBASE_TOKEN')
+    )
+  end
+end
