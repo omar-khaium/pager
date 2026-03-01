@@ -100,10 +100,19 @@ class AppConfig {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           minimumSize: const Size.fromHeight(48),
+          elevation: 0,
+          backgroundColor: theme.link,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: theme.border,
+          disabledForegroundColor: theme.textSecondary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w800,
+            letterSpacing: .4,
+          ),
         ),
       ),
     );

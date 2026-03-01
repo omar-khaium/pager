@@ -10,4 +10,5 @@ export 'domain/usecases/sign_out.dart';
 export 'domain/usecases/watch.dart';
 
 export 'presentation/bloc/auth_bloc.dart';
-export 'presentation/pages/auth.dart';
+export 'presentation/pages/login.dart';
+export 'presentation/pages/register.dart';

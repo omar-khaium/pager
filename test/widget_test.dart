@@ -8,28 +8,28 @@ void main() {
     await AppConfig.init();
   });
 
-  tearDownAll(() async {
-    await sl.reset(dispose: true);
-  });
-
-  testWidgets('shows unauthenticated status by default', (
+  testWidgets('redirects to auth when unauthenticated', (
     WidgetTester tester,
   ) async {
+    final ThemeBloc themeBloc = sl<ThemeBloc>();
+    final AuthBloc authBloc = sl<AuthBloc>()..add(const SubscribeAuth());
+    final GoRouter router = createRouter(authBloc: authBloc);
+    addTearDown(router.dispose);
+
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
-          BlocProvider<ThemeBloc>(create: (_) => sl<ThemeBloc>()),
-          BlocProvider<AuthBloc>(
-            create: (_) => sl<AuthBloc>()..add(const SubscribeAuth()),
-          ),
+          BlocProvider<ThemeBloc>.value(value: themeBloc),
+          BlocProvider<AuthBloc>.value(value: authBloc),
         ],
-        child: const MainApp(),
+        child: MainApp(router: router),
       ),
     );
 
     await tester.pumpAndSettle();
 
-    expect(find.text('Unauthenticated'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
     expect(find.byKey(const Key('sign_in_button')), findsOneWidget);
+    expect(find.byKey(const Key('go_to_register_button')), findsOneWidget);
   });
 }

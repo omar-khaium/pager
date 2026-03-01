@@ -3,8 +3,9 @@ part of '../config.dart';
 Future<void> get authDependencies async {
   //! ----------------- Bloc -----------------
   if (!sl.isRegistered<AuthBloc>()) {
-    sl.registerFactory<AuthBloc>(
+    sl.registerLazySingleton<AuthBloc>(
       () => AuthBloc(watch: sl(), signIn: sl(), signOut: sl()),
+      dispose: (AuthBloc bloc) => bloc.close(),
     );
   }
 

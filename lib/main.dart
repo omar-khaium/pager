@@ -5,33 +5,37 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppConfig.init();
 
+  final ThemeBloc themeBloc = sl<ThemeBloc>();
+  final AuthBloc authBloc = sl<AuthBloc>()..add(const SubscribeAuth());
+  final GoRouter router = createRouter(authBloc: authBloc);
+
   runApp(
     MultiBlocProvider(
       providers: <BlocProvider<dynamic>>[
-        BlocProvider<ThemeBloc>(create: (_) => sl<ThemeBloc>()),
-        BlocProvider<AuthBloc>(
-          create: (_) => sl<AuthBloc>()..add(const SubscribeAuth()),
-        ),
+        BlocProvider<ThemeBloc>.value(value: themeBloc),
+        BlocProvider<AuthBloc>.value(value: authBloc),
       ],
-      child: const MainApp(),
+      child: MainApp(router: router),
     ),
   );
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  const MainApp({required this.router, super.key});
+
+  final GoRouter router;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (_, ThemeState state) {
-        return MaterialApp(
+        return MaterialApp.router(
           title: 'Pager',
           debugShowCheckedModeBanner: false,
           themeMode: state.mode,
           theme: AppConfig.themeData(mode: ThemeMode.light),
           darkTheme: AppConfig.themeData(mode: ThemeMode.dark),
-          home: const AuthPage(),
+          routerConfig: router,
         );
       },
     );
